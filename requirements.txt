@@ -1,3 +1,5 @@
 nbconvert
 pyyaml
 scholarly
+# scholarly imports bibtexparser.bibdatabase, which is only available in v1.
+bibtexparser>=1.4.3,<2

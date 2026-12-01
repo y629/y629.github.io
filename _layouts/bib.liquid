@@ -6,6 +6,8 @@
   {% assign filter_pub_type = 'journal' %}
 {% elsif filter_proceedings contains entry.type %}
   {% assign filter_pub_type = 'conference' %}
+{% elsif entry.type == 'misc' %}
+  {% assign filter_pub_type = 'preprint' %}
 {% endif %}
 {% assign filter_pub_topics = '' %}
 {% if entry.topics %}
@@ -368,8 +370,8 @@
                 aria-label="Google Scholar link"
                 role="button"
               >
-                {% assign citation_count = 0 %}
-                {% assign scholar_id_key = site.scholar_userid | append: ':' | append: entry.google_scholar_id %}
+                {% assign citation_count = 'N/A' %}
+                {% assign scholar_id_key = site.data.socials.scholar_userid | append: ':' | append: entry.google_scholar_id %}
                 {% assign publication_key = entry.google_scholar_id %}
 
                 {% if site.data.citations.papers[scholar_id_key] %}
@@ -387,7 +389,7 @@
                 {% endif %}
 
                 <img
-                  src="https://img.shields.io/badge/cite-{{ citation_count }}-4285F4?logo=googlescholar&labelColor=beige"
+                  src="https://img.shields.io/badge/cite-{{ citation_count | url_encode }}-4285F4?logo=googlescholar&labelColor=beige"
                   alt="{{ citation_count }} citations"
                 >
               </a>

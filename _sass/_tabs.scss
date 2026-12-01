@@ -46,3 +46,195 @@
 .tab-content > li.active {
   display: block;
 }
+
+// Publication categories use their own controls to keep article tabs unchanged.
+.publication-tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.publication-tab {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.75rem 0.25rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--global-text-color);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--global-theme-color);
+  }
+
+  &[aria-selected="true"] {
+    border-bottom-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+  }
+}
+
+.publication-tab:focus-visible,
+.publication-panel:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 4px;
+}
+
+.publication-tab-list[hidden],
+.publication-panel[hidden] {
+  display: none;
+}
+
+.publication-panel {
+  scroll-margin-top: 6rem;
+
+  // Kramdown wraps standalone span anchors in paragraphs; both stay zero-size.
+  .publication-anchor {
+    display: block;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    scroll-margin-top: 6rem;
+  }
+
+  > h1 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  > h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+  }
+
+  > h1:first-child,
+  > h2:first-child,
+  > h3:first-child,
+  > .publication-anchor + h1,
+  > .publication-anchor + h2,
+  > .publication-anchor + h3 {
+    margin-top: 0;
+  }
+
+  > .publication-anchor + .publications {
+    margin-top: 0;
+
+    > h2.bibliography:first-child {
+      margin-top: 0;
+    }
+  }
+
+  > ol > li {
+    margin-bottom: 0.75rem;
+  }
+
+  .grant-details {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.5rem;
+
+    > summary {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem 0.75rem;
+      position: relative;
+      padding: 1rem 2.75rem 1rem 1rem;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "+";
+        position: absolute;
+        right: 1rem;
+        color: var(--global-theme-color);
+        font-size: 1.25rem;
+        line-height: 1;
+      }
+
+      &:hover .grant-kind {
+        color: var(--global-theme-color);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--global-theme-color);
+        outline-offset: 3px;
+        border-radius: inherit;
+      }
+    }
+
+    &[open] > summary::after {
+      content: "−";
+    }
+
+    .grant-role {
+      flex: none;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--global-theme-color);
+      border-radius: 0.375rem;
+      color: var(--global-theme-color);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+
+      &--principal {
+        background-color: var(--global-theme-color);
+        color: var(--global-bg-color);
+      }
+    }
+
+    .grant-summary-text {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.75rem;
+      min-width: 0;
+    }
+
+    .grant-kind {
+      font-weight: 600;
+    }
+
+    .grant-years {
+      font-size: 0.9375rem;
+      white-space: nowrap;
+    }
+
+    > ul {
+      margin: 0 1rem 1rem;
+      padding-left: 1.25rem;
+
+      > li {
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .publication-tab-list {
+    gap: 0.125rem 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .publication-tab {
+    font-size: 0.875rem;
+  }
+}

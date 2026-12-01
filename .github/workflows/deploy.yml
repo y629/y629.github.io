@@ -60,17 +60,29 @@ on:
       - "!INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Update Google Scholar Citations
+    types:
+      - completed
+    branches:
+      - master
+      - main
 
 permissions:
   contents: write
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+        with:
+          # Include the citation commit created during the completed workflow.
+          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || '' }}
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:

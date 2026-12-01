@@ -1,6 +1,13 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
 document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("bibsearch");
+  if (!searchInput) return;
+
+  // Keep paper filters local to their panel when other publication categories exist.
+  const panel = searchInput.closest(".publication-panel");
+  const bibliographyScope = panel || document;
+  const entrySelector = panel ? `#${CSS.escape(panel.id)} .bibliography > li` : ".bibliography > li";
   const selected = { topic: new Set(), type: new Set(), year: new Set() };
 
   const entryRow = (li) => li.querySelector(":scope > .row");
@@ -26,17 +33,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // actual bibsearch logic
   const filterItems = (searchTerm) => {
-    document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
+    bibliographyScope.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
 
     // highlight-search-term
     if (CSS.highlights) {
-      const nonMatchingElements = highlightSearchTerm({ search: searchTerm, selector: ".bibliography > li" }) || [];
+      const nonMatchingElements = highlightSearchTerm({ search: searchTerm, selector: entrySelector }) || [];
       nonMatchingElements.forEach((element) => {
         element.classList.add("unloaded");
       });
     } else if (searchTerm) {
       // Simply add unloaded class to all non-matching items if Browser does not support CSS highlights
-      document.querySelectorAll(".bibliography > li").forEach((element) => {
+      bibliographyScope.querySelectorAll(".bibliography > li").forEach((element) => {
         const text = element.innerText.toLowerCase();
         if (text.indexOf(searchTerm) == -1) {
           element.classList.add("unloaded");
@@ -45,13 +52,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // chip-based filters (topic / type / year)
-    document.querySelectorAll(".bibliography > li").forEach((li) => {
+    bibliographyScope.querySelectorAll(".bibliography > li").forEach((li) => {
       if (!matchesChipFilters(li)) {
         li.classList.add("unloaded");
       }
     });
 
-    document.querySelectorAll("h2.bibliography").forEach(function (element) {
+    bibliographyScope.querySelectorAll("h2.bibliography").forEach(function (element) {
       let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
       let hideFirstGroupingElement = true;
       // iterate until next group element (h2), which is already selected by the querySelectorAll(-).forEach(-)
@@ -78,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   const applyFilters = () => {
-    const searchTerm = document.getElementById("bibsearch").value.toLowerCase();
+    const searchTerm = searchInput.value.toLowerCase();
     filterItems(searchTerm);
   };
 
@@ -86,23 +93,26 @@ document.addEventListener("DOMContentLoaded", function () {
     const container = document.getElementById("bib-filters");
     if (!container) return;
 
-    const topics = new Set();
-    const types = new Set();
-    const years = new Set();
+    const topics = new Map();
+    const types = new Map();
+    const years = new Map();
 
-    document.querySelectorAll(".bibliography > li > .row").forEach((row) => {
-      (row.dataset.pubTopics || "")
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean)
-        .forEach((t) => topics.add(t));
-      if (row.dataset.pubType) types.add(row.dataset.pubType);
-      if (row.dataset.pubYear) years.add(row.dataset.pubYear);
+    bibliographyScope.querySelectorAll(".bibliography > li > .row").forEach((row) => {
+      const rowTopics = new Set(
+        (row.dataset.pubTopics || "")
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean)
+      );
+      rowTopics.forEach((topic) => topics.set(topic, (topics.get(topic) || 0) + 1));
+      if (row.dataset.pubType) types.set(row.dataset.pubType, (types.get(row.dataset.pubType) || 0) + 1);
+      if (row.dataset.pubYear) years.set(row.dataset.pubYear, (years.get(row.dataset.pubYear) || 0) + 1);
     });
 
     const typeLabels = {
       conference: container.dataset.labelConference || "Conference",
       journal: container.dataset.labelJournal || "Journal",
+      preprint: container.dataset.labelPreprint || "Preprint",
     };
 
     const buildGroup = (title, values, kind, labelFn) => {
@@ -137,22 +147,34 @@ document.addEventListener("DOMContentLoaded", function () {
       container.appendChild(group);
     };
 
-    buildGroup(container.dataset.labelTopic || "Topic", Array.from(topics).sort(), "topic");
-    buildGroup(container.dataset.labelType || "Type", Array.from(types).sort(), "type", (value) => typeLabels[value] || value);
-    buildGroup(container.dataset.labelYear || "Year", Array.from(years).sort().reverse(), "year");
+    buildGroup(container.dataset.labelTopic || "Topic", Array.from(topics.keys()).sort(), "topic", (value) => `${value} (${topics.get(value)})`);
+    buildGroup(
+      container.dataset.labelType || "Type",
+      Array.from(types.keys()).sort(),
+      "type",
+      (value) => `${typeLabels[value] || value} (${types.get(value)})`
+    );
+    buildGroup(container.dataset.labelYear || "Year", Array.from(years.keys()).sort().reverse(), "year", (value) => `${value} (${years.get(value)})`);
   };
 
   const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue.toLowerCase());
+    let hashValue = window.location.hash.substring(1);
+    try {
+      hashValue = decodeURIComponent(hashValue);
+    } catch {
+      // Treat malformed URL escapes as a literal search term.
+    }
+    const target = document.getElementById(hashValue);
+    const isPublicationAnchor = target && target.closest("[data-publication-tabs]");
+    searchInput.value = isPublicationAnchor ? "" : hashValue;
+    applyFilters();
   };
 
   buildFilterChips();
 
   // Sensitive search. Only start searching if there's been no input for 300 ms
   let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
+  searchInput.addEventListener("input", function () {
     clearTimeout(timeoutId); // Clear the previous timeout
     timeoutId = setTimeout(applyFilters, 300);
   });

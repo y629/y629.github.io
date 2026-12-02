@@ -5,10 +5,6 @@ title: Publications
 description:
 nav: true
 nav_order: 2
-publication_tabs:
-  - id: peer-reviewed
-    icon: "📄"
-    label: Papers
 ---
 
 <!-- _pages/publications.md -->
@@ -17,10 +13,6 @@ publication_tabs:
 Publications in reversed chronological order. <br>
 For a full list including domestic (Japanese) publications, invited talks, awards, and grants, please see the <a href="/ja/publications/">Japanese version</a> of this page.
 </p>
-
-<div data-publication-tabs markdown="1">
-
-{% include publication_tabs.liquid label="Publication categories" %}
 
 <section class="publication-panel" id="publication-panel-peer-reviewed" markdown="1">
 
@@ -45,5 +37,3 @@ For a full list including domestic (Japanese) publications, invited talks, award
 </div>
 
 </section>
-
-</div>

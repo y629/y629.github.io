@@ -95,10 +95,10 @@ publication_tabs:
 
 <h3 id="指導学生の受賞">指導学生の受賞</h3>
 
-1. **中島 蒼太** — [コンピュータサイエンス領域奨励賞](https://www.ipsj.or.jp/award/cs-award-2026.html), 情報処理学会.<br>
+1. 中島颯太, [コンピュータサイエンス領域奨励賞](https://www.ipsj.or.jp/award/cs-award-2026.html), 情報処理学会.<br>
    対象発表：「大規模言語モデルを用いたSATDの分類体系の自動生成」, 第220回ソフトウェア工学研究発表会, 2025年7月.
-2. **Jianhong Wang** — [学生研究賞, 第213回ソフトウェア工学研究発表会](https://www.sigse.jp/award.html).<br>
-   対象発表："Towards Robust Object Detection Models by Metamorphic Testing," 2023年3月.
+2. Jianhong Wang, [学生研究賞](https://www.sigse.jp/award.html), 情報処理学会.<br>
+   対象発表："Towards Robust Object Detection Models by Metamorphic Testing," 第213回ソフトウェア工学研究発表会. 2023年3月.
 
 </section>
 

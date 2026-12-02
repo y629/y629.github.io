@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // Treat malformed URL escapes as a literal search term.
     }
     const target = document.getElementById(hashValue);
-    const isPublicationAnchor = target && target.closest("[data-publication-tabs]");
+    const isPublicationAnchor = target && target.closest("[data-publication-tabs], .publication-panel");
     searchInput.value = isPublicationAnchor ? "" : hashValue;
     applyFilters();
   };

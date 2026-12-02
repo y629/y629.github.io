@@ -5,14 +5,32 @@ title: Publications
 description:
 nav: true
 nav_order: 2
+publication_tabs:
+  - id: peer-reviewed
+    icon: "📄"
+    label: Papers
+  - id: domestic
+    icon: "🗣️"
+    label: Domestic Meetings
+  - id: awards
+    icon: "🏆"
+    label: Awards
+  - id: grants
+    icon: "💰"
+    label: Grants
+  - id: talks
+    icon: "🎤"
+    label: Invited Talks
+  - id: other
+    icon: "📌"
+    label: Other
 ---
 
-<!-- _pages/publications.md -->
+Publications in reverse chronological order.
 
-<p>
-Publications in reversed chronological order. <br>
-For a full list including domestic (Japanese) publications, invited talks, awards, and grants, please see the <a href="/ja/publications/">Japanese version</a> of this page.
-</p>
+<div data-publication-tabs markdown="1">
+
+{% include publication_tabs.liquid label="Publication categories" %}
 
 <section class="publication-panel" id="publication-panel-peer-reviewed" markdown="1">
 
@@ -37,3 +55,7 @@ For a full list including domestic (Japanese) publications, invited talks, award
 </div>
 
 </section>
+
+{% include publication_sections_ja.md %}
+
+</div>

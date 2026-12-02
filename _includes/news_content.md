@@ -2,6 +2,7 @@
 
 ### 2026
 
+- [**2026/12**] 💰 Awarded a Research Grant for Young Japanese Researchers (FY2027) from [The Nakajima Foundation](https://www.nakajimafound.or.jp/) for "Automated Diagnosis of Quantum Program Execution Anomalies Using LLM Agents."
 - [**2026/11**] 📨 Invited to serve on the Program Committee for the [International Workshop on Quantum Software Engineering (Q-SE 2027)](https://conf.researchr.org/committee/icse-2027/q-se-2027-papers-program-committee), co-located with the International Conference on Software Engineering (ICSE 2027). I'm happy to have the opportunity to review lots of papers ☺️
 - [**2026/11**] Attended [NII Shonan Meeting No. 248: Diversity and Inclusion in the Era of Artificial Intelligence and Quantum Computing](https://shonan.nii.ac.jp/seminars/248/), held at Shonan Village Center on November 2–5, 2026.
 - [**2026/10**] 📨 Invited to serve on the Program Committee for the [Registered Reports track](https://2027.msrconf.org/committee/msr-2027-registered-reports-registered-reports---program-committee) of the International Conference on Mining Software Repositories (MSR 2027).
@@ -9,8 +10,9 @@
 - [**2026/10**] 📋 I will serve as **Organization Co-chair** for the [4th International Workshop on the Art, Science, and Engineering of Quantum Programming (QP 2027)](https://2027.programmingconference.org/home/qp-2027), co-located with the international conference &lt;Programming&gt; 2027 in Kyoto, Japan, in March 2027.
 - [**2026/09**] 📨 Invited to serve on the Program Committee for the Research Papers track of the 20th IEEE International Conference on Software Testing, Verification and Validation (ICST 2027).
 - [**2026/09**] 🎉 Paper accepted at APSEC 2026 Technical Track ([PreMaQ: Predicting Maintainability-Related Quality of LLM-Generated Code Before Generation](https://arxiv.org/abs/2610.05858)). Presentation in Bali, Indonesia 🇮🇩 in December. Congrats, Taiki!
+- [**2026/08**] 💰 Awarded an overseas travel grant from the Telecommunications Advancement Foundation to support my participation in ISSRE 2026 in Cyprus.
 - [**2026/07**] 📨 Invited to serve on the Program Committee for the 1st International Workshop on Trustworthy and Responsible aUtonomous SysTems (TRUST 2026), co-located with the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE 2026).
-- [**2026/07**] 🎉 Awarded a JSPS KAKENHI Grant-in-Aid for Research Activity Start-up (研究活動スタート支援) as Principal Investigator (研究課題名：「持続可能なソフトウェア開発支援に向けたローカルLLMの軽量化と推論高速化」).
+- [**2026/07**] 💰 Awarded a JSPS KAKENHI Grant-in-Aid for Research Activity Start-up (研究活動スタート支援) as Principal Investigator (研究課題名：「持続可能なソフトウェア開発支援に向けたローカルLLMの軽量化と推論高速化」).
 - [**2026/07**] 🎉 Paper accepted at ASE 2026 (How Well Do LLMs Generate Taxonomies in the SE Domain? A Multi-Perspective Evaluation Framework). Presentation in Munich, Germany 🇩🇪 in October. Congrats, Sota!
 - [**2026/07**] 🎉 Paper accepted at ISSRE 2026 Research Track (RepTran: Search-Based Repair of Transformer Models). Joint work with National Institute of Informatics (Paolo Arcaini, Fuyuki Ishikawa). Presentation in Limassol, Cyprus 🇨🇾 in October.
 - [**2026/07**] 🎉 Paper accepted at ICSME 2026 (On the Reproducibility of Quantum Software Defect Datasets: A Case Study of Bugs4Q). Presentation in Benevento, Italy 🇮🇹 in September. Congrats, Haruto!

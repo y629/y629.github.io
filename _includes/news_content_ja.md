@@ -2,6 +2,7 @@
 
 ### 2026
 
+- [**2026/12**] 💰 [中島記念国際交流財団](https://www.nakajimafound.or.jp/)の2027年度日本人若手研究者研究助成金に採択されました（研究課題名：「LLMエージェントによる量子プログラム実行異常の自動診断」）．
 - [**2026/11**] 📨 国際会議ICSE 2027併設の[ワークショップQ-SE 2027（International Workshop on Quantum Software Engineering）](https://conf.researchr.org/committee/icse-2027/q-se-2027-papers-program-committee)のプログラム委員として招待されました．たくさん査読ができて嬉しいです☺️
 - [**2026/11**] 11月2–5日に湘南国際村センターで開催された[NII湘南会議 No. 248「Diversity and Inclusion in the Era of Artificial Intelligence and Quantum Computing」](https://shonan.nii.ac.jp/seminars/248/)に参加しました．
 - [**2026/10**] 📨 国際会議MSR 2027（Mining Software Repositories）の[Registered Reportsトラック](https://2027.msrconf.org/committee/msr-2027-registered-reports-registered-reports---program-committee)のプログラム委員として招待されました．
@@ -9,8 +10,9 @@
 - [**2026/10**] 📋 国際会議&lt;Programming&gt; 2027の併設ワークショップ[QP 2027（第4回International Workshop on the Art, Science, and Engineering of Quantum Programming）](https://2027.programmingconference.org/home/qp-2027)の**Organization Co-chair（共同運営委員長）**を務めます．2027年3月に京都で開催されます．
 - [**2026/09**] 📨 国際会議ICST 2027 Research Papers trackのプログラム委員として招待されました．
 - [**2026/09**] 🎉 論文「[PreMaQ: Predicting Maintainability-Related Quality of LLM-Generated Code Before Generation](https://arxiv.org/abs/2610.05858)」が国際会議APSEC 2026 Technical Trackに採択されました．12月にインドネシア・バリ 🇮🇩 で発表予定です．若松君，おめでとうございます！
+- [**2026/08**] 💰 ISSRE’26（キプロス開催）への参加にあたり，公益財団法人電気通信普及財団の海外渡航旅費援助に採択されました．
 - [**2026/07**] 📨 国際会議ASE 2026併設の第1回ワークショップTRUST 2026（Trustworthy and Responsible aUtonomous SysTems）のプログラム委員として招待されました．
-- [**2026/07**] 🎉 研究代表者として，日本学術振興会 科学研究費助成事業 研究活動スタート支援（研究課題名：「持続可能なソフトウェア開発支援に向けたローカルLLMの軽量化と推論高速化」）に採択されました．
+- [**2026/07**] 💰 研究代表者として，日本学術振興会 科学研究費助成事業 研究活動スタート支援（研究課題名：「持続可能なソフトウェア開発支援に向けたローカルLLMの軽量化と推論高速化」）に採択されました．
 - [**2026/07**] 🎉 論文「How Well Do LLMs Generate Taxonomies in the SE Domain? A Multi-Perspective Evaluation Framework」が国際会議ASE 2026に採択されました．10月にドイツ・ミュンヘン 🇩🇪 で発表予定です．中島君，おめでとうございます！
 - [**2026/07**] 🎉 論文「RepTran: Search-Based Repair of Transformer Models」が国際会議ISSRE 2026 Research Trackに採択されました．国立情報学研究所のPaolo Arcaini先生，石川冬樹先生との共同研究です．10月にキプロス・レメソス 🇨🇾 で発表予定です．
 - [**2026/06**] 🎉 論文「On the Reproducibility of Quantum Software Defect Datasets: A Case Study of Bugs4Q」が国際会議ICSME 2026に採択されました．9月にイタリア・ベネヴェント 🇮🇹 で発表予定です．大藤君，おめでとうございます！

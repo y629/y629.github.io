@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-12-04'
+  last_updated: '2026-12-09'
 papers:
   QG5VVCcAAAAJ:08ZZubdj9fEC:
     citations: 4
@@ -50,7 +50,7 @@ papers:
     title: How Far Have LLMs Come Toward Automated SATD Taxonomy Construction?
     year: '2025'
   QG5VVCcAAAAJ:vRqMK49ujn8C:
-    citations: 12
+    citations: 13
     title: 'Why agentic-prs get rejected: A comparative study of coding agents'
     year: '2026'
   QG5VVCcAAAAJ:zYLM7Y9cAGgC:

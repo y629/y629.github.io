@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Update citation counts from the public Google Scholar publications table."""
 
+import argparse
+import json
+import os
+import subprocess
 import sys
 import time
 from datetime import date
@@ -88,7 +92,15 @@ def fetch_papers(user_id: str) -> dict:
             return papers
 
 
-def get_scholar_citations() -> None:
+def validate_counts(previous: dict, counts: dict) -> None:
+    """A manual update may only change counts for the complete known profile."""
+    if not previous or not isinstance(counts, dict) or counts.keys() != previous.keys():
+        raise ValueError("Submitted publication IDs must match all IDs in citations.yml.")
+    if any(type(count) is not int or count < 0 for count in counts.values()):
+        raise ValueError("Citation counts must be non-negative integers.")
+
+
+def get_scholar_citations(*, counts_json: str = "", dispatch: bool = False) -> None:
     config = yaml.safe_load(Path("_data/socials.yml").read_text(encoding="utf-8")) or {}
     user_id = config.get("scholar_userid")
     if not user_id:
@@ -102,9 +114,30 @@ def get_scholar_citations() -> None:
             print("Citations already updated today.")
             return
 
-    papers = fetch_papers(user_id)
-    print(f"Fetched {len(papers)} publications for {user_id}.")
     previous = existing.get("papers", {})
+    if counts_json and not dispatch:
+        counts = json.loads(counts_json)
+        validate_counts(previous, counts)
+        papers = {key: {**paper, "citations": counts[key]} for key, paper in previous.items()}
+        print(f"Validated locally fetched counts for {len(papers)} publications.")
+    else:
+        papers = fetch_papers(user_id)
+        print(f"Fetched {len(papers)} publications for {user_id}.")
+
+    if dispatch:
+        counts = {key: paper["citations"] for key, paper in papers.items()}
+        validate_counts(previous, counts)
+        subprocess.run(
+            [
+                "gh", "workflow", "run", "update-citations.yml",
+                "--ref", "main", "-f", f"citation_counts={json.dumps(counts)}",
+            ],
+            check=True,
+            timeout=30,
+        )
+        print("Submitted citation counts to GitHub Actions.")
+        return
+
     if len(papers) < len(previous):
         raise ValueError(
             f"Expected at least {len(previous)} publications. Check for missing or merged papers."
@@ -122,9 +155,24 @@ def get_scholar_citations() -> None:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dispatch",
+        action="store_true",
+        help="Fetch locally and submit counts to the main branch workflow via GitHub CLI.",
+    )
+    args = parser.parse_args()
     try:
-        get_scholar_citations()
-    except (OSError, ValueError, yaml.YAMLError, requests.RequestException) as error:
+        get_scholar_citations(
+            counts_json=os.getenv("SCHOLAR_CITATION_COUNTS", ""),
+            dispatch=args.dispatch,
+        )
+    except (OSError, ValueError, yaml.YAMLError, subprocess.SubprocessError) as error:
+        if isinstance(error, requests.HTTPError) and error.response.status_code in {403, 429}:
+            print(
+                "Google Scholar restricted access. To submit counts from a local checkout, "
+                "run python bin/update_scholar_citations.py --dispatch."
+            )
         sys.exit(
             f"Citation update failed. Previous data preserved. {type(error).__name__}: {error}"
         )

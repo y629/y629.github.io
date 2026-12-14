@@ -1,5 +1,6 @@
 """Offline regression tests for the scheduled citation update."""
 
+import json
 import unittest
 from contextlib import chdir
 from pathlib import Path
@@ -74,6 +75,38 @@ class CitationUpdateTests(unittest.TestCase):
         self.get.return_value = page(row("A", "1"))
         updater.get_scholar_citations()
         self.get.assert_called_once()
+        self.assertEqual(self.output.read_text(), self.original)
+
+    def test_manual_counts_preserve_paper_metadata_without_fetching(self):
+        updater.get_scholar_citations(counts_json='{"USER:A":2}')
+        self.get.assert_not_called()
+        expected = yaml.safe_load(self.original)["papers"]
+        expected["USER:A"]["citations"] = 2
+        self.assertEqual(yaml.safe_load(self.output.read_text())["papers"], expected)
+
+    def test_invalid_manual_counts_leave_file_untouched(self):
+        for payload in (
+            "{", "[]", "{}", '{"USER:B":2}', '{"USER:A":2,"USER:B":0}',
+            '{"USER:A":-1}', '{"USER:A":true}', '{"USER:A":1.5}', '{"USER:A":"2"}',
+        ):
+            with self.subTest(payload=payload):
+                with self.assertRaises(ValueError):
+                    updater.get_scholar_citations(counts_json=payload)
+                self.assertEqual(self.output.read_text(), self.original)
+        self.get.assert_not_called()
+
+    @patch("subprocess.run")
+    def test_dispatch_sends_only_fetched_counts_without_writing(self, run):
+        self.get.return_value = page(row("A", "2"))
+        updater.get_scholar_citations(dispatch=True)
+        self.get.assert_called_once()
+        run.assert_called_once()
+        command = run.call_args.args[0]
+        self.assertEqual(command[:3], ["gh", "workflow", "run"])
+        self.assertTrue(run.call_args.kwargs["check"])
+        field = command[command.index("-f") + 1]
+        self.assertTrue(field.startswith("citation_counts="))
+        self.assertEqual(json.loads(field.split("=", 1)[1]), {"USER:A": 2})
         self.assertEqual(self.output.read_text(), self.original)
 
     def test_paginated_profile(self):

@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-12-09'
+  last_updated: '2026-12-14'
 papers:
   QG5VVCcAAAAJ:08ZZubdj9fEC:
     citations: 4
@@ -30,7 +30,7 @@ papers:
     title: 'PreMaQ: Predicting Maintainability-Related Quality of LLM-Generated Code Before Generation'
     year: '2026'
   QG5VVCcAAAAJ:f2IySw72cVMC:
-    citations: 3
+    citations: 4
     title: Repairs and breaks prediction for deep neural networks
     year: '2025'
   QG5VVCcAAAAJ:fQNAKQ3IYiAC:

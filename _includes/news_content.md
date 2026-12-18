@@ -2,6 +2,7 @@
 
 ### 2026
 
+- [**2026/12**] 📨 I will serve on the Program Committee for the [Research Papers track](https://conf.researchr.org/track/issta-2027/issta-2027-research-papers) of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2027).
 - [**2026/12**] 💰 Awarded a Research Grant for Young Japanese Researchers (FY2027) from [The Nakajima Foundation](https://www.nakajimafound.or.jp/) for "Automated Diagnosis of Quantum Program Execution Anomalies Using LLM Agents."
 - [**2026/11**] 📨 Invited to serve on the Program Committee for the [International Workshop on Quantum Software Engineering (Q-SE 2027)](https://conf.researchr.org/committee/icse-2027/q-se-2027-papers-program-committee), co-located with the International Conference on Software Engineering (ICSE 2027). I'm happy to have the opportunity to review lots of papers ☺️
 - [**2026/11**] Attended [NII Shonan Meeting No. 248: Diversity and Inclusion in the Era of Artificial Intelligence and Quantum Computing](https://shonan.nii.ac.jp/seminars/248/), held at Shonan Village Center on November 2–5, 2026.

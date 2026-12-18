@@ -2,6 +2,7 @@
 
 ### 2026
 
+- [**2026/12**] 📨 国際会議ISSTA 2027（International Symposium on Software Testing and Analysis）の[Research Papersトラック](https://conf.researchr.org/track/issta-2027/issta-2027-research-papers)でプログラム委員を務めます．
 - [**2026/12**] 💰 [中島記念国際交流財団](https://www.nakajimafound.or.jp/)の2027年度日本人若手研究者研究助成金に採択されました（研究課題名：「LLMエージェントによる量子プログラム実行異常の自動診断」）．
 - [**2026/11**] 📨 国際会議ICSE 2027併設の[ワークショップQ-SE 2027（International Workshop on Quantum Software Engineering）](https://conf.researchr.org/committee/icse-2027/q-se-2027-papers-program-committee)のプログラム委員として招待されました．たくさん査読ができて嬉しいです☺️
 - [**2026/11**] 11月2–5日に湘南国際村センターで開催された[NII湘南会議 No. 248「Diversity and Inclusion in the Era of Artificial Intelligence and Quantum Computing」](https://shonan.nii.ac.jp/seminars/248/)に参加しました．

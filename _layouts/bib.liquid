@@ -211,7 +211,9 @@
         {% capture entrytype %}{{ entrytype }}{{ ", no. " }}{{ entry.number }}{% endcapture %}
       {% endif %}
     {% endif %}
-    {% if entry.pages %}
+    {% if entry.pages contains 'to appear' and entrymonth == '' %}
+      {% assign entryyear = entry.pages %}
+    {% elsif entry.pages %}
       {% capture entrytype %}{{ entrytype }}{{ ", pp. " }}{{ entry.pages }}{% endcapture %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}

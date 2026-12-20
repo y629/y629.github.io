@@ -38,12 +38,12 @@ publication_tabs:
 <span class="publication-anchor" id="プレプリント" aria-hidden="true"></span>
 {: .publication-anchor }
 
-{% include bib_search.liquid placeholder="キーワードで絞り込み" label_topic="トピック" label_type="種別" label_year="年" label_conference="カンファレンス" label_journal="ジャーナル" label_preprint="プレプリント" %}
+{% include bib_search.liquid placeholder="キーワードで絞り込み" label_topic="トピック" label_type="種別" label_year="年" label_conference="会議／ワークショップ" label_journal="ジャーナル" label_preprint="プレプリント" %}
 
 <p class="venue-legend">
-  <span class="badge rounded" style="background-color:#0076df;color:#fff;">CONF</span> カンファレンス&ensp;
-  <span class="badge rounded" style="background-color:#009f06;color:#fff;">JOUR</span> ジャーナル&ensp;
-  <span class="badge rounded" style="background-color:#7a7a7a;color:#fff;">arXiv</span> プレプリント
+  <span class="d-inline-block"><span class="badge rounded" style="background-color:#0076df;color:#fff;">Conf/Workshop</span> 会議／ワークショップ</span>&ensp;
+  <span class="d-inline-block"><span class="badge rounded" style="background-color:#009f06;color:#fff;">JOUR</span> ジャーナル</span>&ensp;
+  <span class="d-inline-block"><span class="badge rounded" style="background-color:#7a7a7a;color:#fff;">arXiv</span> プレプリント</span>
 </p>
 
 <div class="publications">

@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     const typeLabels = {
-      conference: container.dataset.labelConference || "Conference",
+      conference: container.dataset.labelConference || "Conference / Workshop",
       journal: container.dataset.labelJournal || "Journal",
       preprint: container.dataset.labelPreprint || "Preprint",
     };

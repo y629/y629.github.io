@@ -43,9 +43,9 @@ Publications in reverse chronological order.
 {% include bib_search.liquid %}
 
 <p class="venue-legend">
-  <span class="badge rounded" style="background-color:#0076df;color:#fff;">CONF</span> Conference&ensp;
-  <span class="badge rounded" style="background-color:#009f06;color:#fff;">JOUR</span> Journal&ensp;
-  <span class="badge rounded" style="background-color:#7a7a7a;color:#fff;">arXiv</span> Preprint
+  <span class="d-inline-block"><span class="badge rounded" style="background-color:#0076df;color:#fff;">Conf/Workshop</span> Conference / Workshop</span>&ensp;
+  <span class="d-inline-block"><span class="badge rounded" style="background-color:#009f06;color:#fff;">JOUR</span> Journal</span>&ensp;
+  <span class="d-inline-block"><span class="badge rounded" style="background-color:#7a7a7a;color:#fff;">arXiv</span> Preprint</span>
 </p>
 
 <div class="publications">

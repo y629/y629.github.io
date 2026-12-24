@@ -2,6 +2,7 @@
 
 ### 2026
 
+- [**2026/12**] 📨 国際会議ICPC 2027（International Conference on Program Comprehension）の[Replications and Negative Results（RENE）トラック](https://conf.researchr.org/committee/icpc-2027/icpc-2027-replications-and-negative-results--rene--patanamon-thongtanunam)でプログラム委員を務めます．
 - [**2026/12**] 🎉 論文「Towards Insertion-Aware Fault Localization for Quantum Programs」が国際会議ICSE 2027併設の[第8回量子ソフトウェア工学国際ワークショップ（Q-SE 2027）](https://conf.researchr.org/home/icse-2027/q-se-2027)に採択されました．2027年4月にアイルランド・ダブリン 🇮🇪 で発表予定です．Dennisさん，おめでとうございます！
 - [**2026/12**] 📨 国際会議ISSTA 2027（International Symposium on Software Testing and Analysis）の[Research Papersトラック](https://conf.researchr.org/track/issta-2027/issta-2027-research-papers)でプログラム委員を務めます．
 - [**2026/12**] 💰 [中島記念国際交流財団](https://www.nakajimafound.or.jp/)の2027年度日本人若手研究者研究助成金に採択されました（研究課題名：「LLMエージェントによる量子プログラム実行異常の自動診断」）．

@@ -2,6 +2,7 @@
 
 ### 2026
 
+- [**2026/12**] 📨 I will serve on the Program Committee for the [Replications and Negative Results (RENE) track](https://conf.researchr.org/committee/icpc-2027/icpc-2027-replications-and-negative-results--rene--patanamon-thongtanunam) of the 35th IEEE/ACM International Conference on Program Comprehension (ICPC 2027).
 - [**2026/12**] 🎉 Our paper “Towards Insertion-Aware Fault Localization for Quantum Programs” was accepted at the [8th International Workshop on Quantum Software Engineering (Q-SE 2027)](https://conf.researchr.org/home/icse-2027/q-se-2027), co-located with ICSE 2027. We’ll present the paper in Dublin, Ireland 🇮🇪 in April 2027. Congrats, Dennis!
 - [**2026/12**] 📨 I will serve on the Program Committee for the [Research Papers track](https://conf.researchr.org/track/issta-2027/issta-2027-research-papers) of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2027).
 - [**2026/12**] 💰 Awarded a Research Grant for Young Japanese Researchers (FY2027) from [The Nakajima Foundation](https://www.nakajimafound.or.jp/) for "Automated Diagnosis of Quantum Program Execution Anomalies Using LLM Agents."

@@ -21,6 +21,10 @@ MAX_ATTEMPTS = 3
 RETRYABLE_STATUSES = {408, 500, 502, 503, 504}
 
 
+class ScholarAccessError(requests.HTTPError):
+    """Scholar refused, rate-limited or temporarily redirected the request."""
+
+
 def fetch_page(user_id: str, start: int) -> bytes:
     params = {"user": user_id, "hl": "en", "pagesize": 100}
     if start:
@@ -35,6 +39,8 @@ def fetch_page(user_id: str, start: int) -> bytes:
                 timeout=(5, 12),
                 allow_redirects=False,
             )
+            if response.status_code in {302, 403, 429}:
+                raise ScholarAccessError(f"HTTP {response.status_code}", response=response)
             response.raise_for_status()
             if response.status_code != 200:
                 raise ValueError(f"Unexpected Scholar response: HTTP {response.status_code}")
@@ -154,25 +160,36 @@ def get_scholar_citations(*, counts_json: str = "", dispatch: bool = False) -> N
     print(f"Updated {OUTPUT_FILE}.")
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--dispatch",
         action="store_true",
         help="Fetch locally and submit counts to the main branch workflow via GitHub CLI.",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         get_scholar_citations(
             counts_json=os.getenv("SCHOLAR_CITATION_COUNTS", ""),
             dispatch=args.dispatch,
         )
+    except ScholarAccessError as error:
+        message = f"Google Scholar returned {error}. Citation update skipped. Previous data preserved."
+        if args.dispatch or os.getenv("GITHUB_EVENT_NAME") != "schedule":
+            sys.exit(message)
+        print(f"::warning::{message}")
+        if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(summary, "a", encoding="utf-8") as output:
+                print(f"**{message}**", file=output)
+                print(
+                    "To submit counts locally, run `python bin/update_scholar_citations.py --dispatch`.",
+                    file=output,
+                )
     except (OSError, ValueError, yaml.YAMLError, subprocess.SubprocessError) as error:
-        if isinstance(error, requests.HTTPError) and error.response.status_code in {403, 429}:
-            print(
-                "Google Scholar restricted access. To submit counts from a local checkout, "
-                "run python bin/update_scholar_citations.py --dispatch."
-            )
         sys.exit(
             f"Citation update failed. Previous data preserved. {type(error).__name__}: {error}"
         )
+
+
+if __name__ == "__main__":
+    main()

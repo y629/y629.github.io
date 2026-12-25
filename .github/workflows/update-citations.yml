@@ -22,7 +22,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-      # A successful completion triggers deployment through workflow_run, without a PAT.
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -42,14 +41,27 @@ jobs:
         run: python -u bin/update_scholar_citations.py
 
       - name: Commit and push if changed
+        id: publish
         run: |
           git add _data/citations.yml
           if git diff --cached --quiet -- _data/citations.yml; then
-            echo "No citation changes." >> "$GITHUB_STEP_SUMMARY"
+            echo "No citation changes."
             exit 0
           fi
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
           git commit -m "Update Google Scholar citations"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "Updated _data/citations.yml." >> "$GITHUB_STEP_SUMMARY"
+
+      # A push with GITHUB_TOKEN does not trigger the site's push workflow.
+      - name: Request deployment of updated citations
+        if: steps.publish.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=citations-updated; then
+            echo "::error::Citation counts were pushed. Run Deploy site manually to publish them."
+            exit 1
+          fi

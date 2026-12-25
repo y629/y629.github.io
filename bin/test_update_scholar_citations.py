@@ -1,8 +1,10 @@
 """Offline regression tests for the scheduled citation update."""
 
 import json
+import os
 import unittest
-from contextlib import chdir
+from contextlib import chdir, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -124,7 +126,7 @@ class CitationUpdateTests(unittest.TestCase):
         self.assertEqual(self.output.read_text(), self.original)
 
     def test_access_restrictions_stop_immediately(self):
-        for status in (403, 429):
+        for status in (302, 403, 429):
             with self.subTest(status=status):
                 self.get.reset_mock()
                 self.get.return_value = requests.Response()
@@ -133,6 +135,45 @@ class CitationUpdateTests(unittest.TestCase):
                     updater.get_scholar_citations()
                 self.get.assert_called_once()
                 self.assertEqual(self.output.read_text(), self.original)
+
+    def test_schedule_warns_and_preserves_snapshot_when_access_is_restricted(self):
+        summary = Path("summary.md")
+        with patch.dict(
+            os.environ,
+            GITHUB_EVENT_NAME="schedule",
+            GITHUB_STEP_SUMMARY=str(summary),
+            SCHOLAR_CITATION_COUNTS="",
+        ):
+            for status in (302, 403, 429):
+                with self.subTest(status=status), redirect_stdout(StringIO()) as log:
+                    self.get.reset_mock()
+                    self.get.return_value = requests.Response()
+                    self.get.return_value.status_code = status
+                    updater.main([])
+                    self.get.assert_called_once()
+                    self.assertFalse(self.get.call_args.kwargs["allow_redirects"])
+                    self.assertIn(f"::warning::Google Scholar returned HTTP {status}", log.getvalue())
+                    self.assertIn(f"HTTP {status}", summary.read_text())
+                    self.assertEqual(self.output.read_text(), self.original)
+
+    def test_schedule_still_fails_on_unexpected_responses(self):
+        missing = requests.Response()
+        missing.status_code = 404
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="schedule", SCHOLAR_CITATION_COUNTS=""):
+            for response in (missing, page(row("A", "?"))):
+                with self.subTest(response=response):
+                    self.get.return_value = response
+                    with self.assertRaisesRegex(SystemExit, "Citation update failed"):
+                        updater.main([])
+                    self.assertEqual(self.output.read_text(), self.original)
+
+    def test_manual_fetch_reports_restrictions_as_errors(self):
+        self.get.return_value = requests.Response()
+        self.get.return_value.status_code = 403
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_dispatch", SCHOLAR_CITATION_COUNTS=""):
+            with self.assertRaisesRegex(SystemExit, "HTTP 403"):
+                updater.main([])
+        self.assertEqual(self.output.read_text(), self.original)
 
     def test_invalid_or_incomplete_results_keep_original_file(self):
         blocked = requests.Response()

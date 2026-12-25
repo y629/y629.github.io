@@ -854,6 +854,8 @@ In this folder you need to store your file in the same format as you would in `_
 
 Set `scholar_userid` in `_data/socials.yml`. The **Update Google Scholar Citations** workflow checks the public profile on Mondays, Wednesdays, and Fridays. When the data changes, the workflow commits `_data/citations.yml` to `main` and sends a `citations-updated` repository dispatch event to **Deploy site**. Both workflows use the built-in GitHub token.
 
+If the citation commit succeeds but the deployment request fails, run **Deploy site** from the Actions tab on `main` to publish the saved counts.
+
 If Google Scholar redirects or restricts a scheduled request (HTTP 302, 403 or 429), the run reports a warning in the job summary and keeps the previous counts and date. Skipped and unchanged updates do not trigger a deployment. Manual requests still fail on access restrictions. Invalid publication data fails the run in either mode.
 
 You can submit counts from a local checkout with Python 3.13 and the GitHub CLI signed in to an account with write access. From the repository root, run these commands in a virtual environment.

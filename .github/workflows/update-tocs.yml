@@ -27,21 +27,28 @@ jobs:
         uses: tj-actions/changed-files@ed68ef82c095e0d48ec87eccea555d944a631a4c # v46
         with:
           files: ./*.md
+          separator: "\n"
 
-      - name: Updated toc on all markdown changed files
+      - name: Update tables of contents in changed Markdown files
+        if: steps.changed-files.outputs.any_changed == 'true'
         env:
           ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          GH_TOC_TOKEN: ${{ github.token }}
         run: |
-          curl https://raw.githubusercontent.com/george-gca/github-markdown-toc/main/gh-md-toc -o gh-md-toc
-          chmod a+x gh-md-toc
-          for file in ${ALL_CHANGED_FILES}; do
-            # Check if the file is a markdown file
-            if [[ "$file" != *.md ]]; then
+          # Pin the generator that uses the job token to call GitHub's Markdown API.
+          toc="$RUNNER_TEMP/gh-md-toc"
+          curl --fail --silent --show-error --retry 2 \
+            https://raw.githubusercontent.com/george-gca/github-markdown-toc/e9e9197682f98d98d22ea6f1ae39afd95a054481/gh-md-toc -o "$toc"
+          while IFS= read -r file; do
+            if ! grep -Fxq '<!--ts-->' "./$file" || ! grep -Fxq '<!--te-->' "./$file"; then
               continue
             fi
-            ./gh-md-toc --indent 2 --insert --no-backup --hide-footer $file
-          done
-          rm gh-md-toc
+            bash "$toc" --indent 2 --insert --no-backup --hide-footer "./$file"
+            if ! sed -n '/^<!--ts-->$/,/^<!--te-->$/p' "./$file" | grep -qE '^[[:space:]]*- \['; then
+              echo "::error::Generated an empty table of contents for $file."
+              exit 1
+            fi
+          done <<< "$ALL_CHANGED_FILES"
 
       - name: Commit changes
         if: steps.changed-files.outputs.any_changed == 'true'

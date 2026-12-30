@@ -1,12 +1,12 @@
 metadata:
-  last_updated: '2026-12-25'
+  last_updated: '2026-12-30'
 papers:
   QG5VVCcAAAAJ:08ZZubdj9fEC:
     citations: 4
     title: Leveraging Mutation Analysis for LLM-based Repair of Quantum Programs
     year: '2026'
   QG5VVCcAAAAJ:8AbLer7MMksC:
-    citations: 3
+    citations: 4
     title: 'On the Reproducibility of Quantum Software Defect Datasets: A Case Study of Bugs4Q'
     year: '2026'
   QG5VVCcAAAAJ:IjCSPb-OGe4C:
@@ -22,7 +22,7 @@ papers:
     title: 'RepTran: Search-Based Repair of Transformer Models'
     year: '2026'
   QG5VVCcAAAAJ:OU6Ihb5iCvQC:
-    citations: 9
+    citations: 10
     title: An empirical study on self-admitted technical debt in quantum software
     year: '2024'
   QG5VVCcAAAAJ:eJXPG6dFmWUC:
@@ -34,7 +34,7 @@ papers:
     title: Repairs and breaks prediction for deep neural networks
     year: '2025'
   QG5VVCcAAAAJ:fQNAKQ3IYiAC:
-    citations: 0
+    citations: 1
     title: How Well Do LLMs Generate Taxonomies in the SE Domain? A Multi-perspective Evaluation Framework
     year: '2026'
   QG5VVCcAAAAJ:hqOjcs7Dif8C:
@@ -50,7 +50,7 @@ papers:
     title: How Far Have LLMs Come Toward Automated SATD Taxonomy Construction?
     year: '2025'
   QG5VVCcAAAAJ:vRqMK49ujn8C:
-    citations: 14
+    citations: 16
     title: 'Why agentic-prs get rejected: A comparative study of coding agents'
     year: '2026'
   QG5VVCcAAAAJ:zYLM7Y9cAGgC:

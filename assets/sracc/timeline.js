@@ -1,0 +1,1 @@
+import{initCareerChart}from"./browser.js";for(const e of document.querySelectorAll("#timeline [data-career-chart]")){initCareerChart(e);for(const r of e.querySelectorAll(".journal-first"))r.addEventListener("mousedown",e=>e.preventDefault())}

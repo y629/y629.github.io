@@ -11,7 +11,7 @@ ninja.data = [{
     },
   },{id: "nav-業績",
           title: "業績",
-          description: "発表年の降順で掲載しています。",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";

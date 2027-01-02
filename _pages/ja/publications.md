@@ -2,13 +2,16 @@
 layout: page
 permalink: /publications/
 title: "業績"
-description: 発表年の降順で掲載しています。
+description:
 nav: true
 nav_order: 2
 publication_tabs:
   - id: peer-reviewed
     icon: "📄"
     label: 論文
+  - id: timeline
+    icon: "📊"
+    label: 年表
   - id: domestic
     icon: "🗣️"
     label: 国内研究会
@@ -53,6 +56,8 @@ publication_tabs:
 </div>
 
 </section>
+
+{% include research_timeline.liquid %}
 
 {% include publication_sections_ja.md %}
 

@@ -1,0 +1,26 @@
+{% assign timeline = site.data.research_timeline %}
+<section class="publication-panel" id="publication-panel-timeline" markdown="0">
+  <div id="timeline" lang="{{ site.active_lang }}">
+    <div class="timeline-head">
+      {% if site.active_lang == 'ja' %}
+        <h2>研究活動の年表</h2>
+        <p>{{ timeline.asOf | date: '%Y年%-m月%-d日' }}時点</p>
+      {% else %}
+        <h2>Research timeline</h2>
+        <p>As of {{ timeline.asOf | date: '%B %-d, %Y' }}</p>
+      {% endif %}
+    </div>
+    {{ timeline | research_timeline: site.active_lang }}
+    <footer class="chart-credit">
+      {% if site.active_lang == 'ja' %}
+        データ <a href="https://researchmap.jp/yuta-ishimoto">researchmap</a> および当サイトの業績一覧
+      {% else %}
+        Data <a href="https://researchmap.jp/yuta-ishimoto">researchmap</a> and this site’s publications page
+      {% endif %}
+      · <a href="https://github.com/taishi-n/sracc-taishi">sracc-taishi</a> © 2026 taishi-n (<a href="https://creativecommons.org/licenses/by-nc/4.0/"
+        >CC BY-NC 4.0</a
+      >) ·
+      {% if site.active_lang == 'ja' %}配色・表示・リンクを調整{% else %}Custom styling, labels and links{% endif %}
+    </footer>
+  </div>
+</section>

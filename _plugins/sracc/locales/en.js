@@ -1,0 +1,18 @@
+export default {
+  label: "Academic career by year",
+  outputs: "Research outputs",
+  funding: "Funding",
+  career: "Career",
+  kind: "Category",
+  authorRole: "Authorship",
+  firstAuthor: "First author",
+  firstShort: "First",
+  otherShort: "Other",
+  awards: "Awards",
+  awardYear: "Award year",
+  publicationYear: "Publication year",
+  present: "Present",
+  details: "Annual counts",
+  countScale: "Count",
+  yearNote: "",
+};

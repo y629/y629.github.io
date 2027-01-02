@@ -1,0 +1,17 @@
+export default {
+  label: "研究業績と経歴の年表",
+  outputs: "研究業績",
+  funding: "研究費",
+  career: "経歴",
+  kind: "種別",
+  authorRole: "著者区分",
+  firstAuthor: "筆頭著者",
+  firstShort: "筆頭",
+  otherShort: "筆頭以外",
+  awards: "受賞",
+  awardYear: "年",
+  publicationYear: "年",
+  present: "現在",
+  details: "年度別の件数",
+  countScale: "件数",
+};

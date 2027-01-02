@@ -9,6 +9,9 @@ publication_tabs:
   - id: peer-reviewed
     icon: "📄"
     label: Papers
+  - id: timeline
+    icon: "📊"
+    label: Timeline
   - id: domestic
     icon: "🗣️"
     label: Domestic Meetings
@@ -25,8 +28,6 @@ publication_tabs:
     icon: "📌"
     label: Other
 ---
-
-Publications in reverse chronological order.
 
 <div data-publication-tabs markdown="1">
 
@@ -55,6 +56,8 @@ Publications in reverse chronological order.
 </div>
 
 </section>
+
+{% include research_timeline.liquid %}
 
 {% include publication_sections_ja.md %}
 

@@ -1,0 +1,440 @@
+# Public fields from researchmap and the site bibliography. Keep the raw export outside the repository.
+asOf: "2027-01-02"
+publications:
+  - id: bib:kubo2027qse
+    date: "2027"
+    kind: conference
+    abbr: Q-SE
+    title: Towards Insertion-Aware Fault Localization for Quantum Programs
+    venue:
+      ja: Proceedings of the 8th International Workshop on Quantum Software Engineering (Q-SE)  ·  採択済み・掲載予定
+      en: Proceedings of the 8th International Workshop on Quantum Software Engineering (Q-SE)  ·  Accepted, to appear
+    target: kubo2027qse
+    position: 2
+    authors: 4
+  - id: published_papers:55067507
+    date: 2026-12
+    kind: conference
+    abbr: APSEC
+    title: "PreMaQ: Predicting Maintainability-Related Quality of LLM-Generated Code Before Generation"
+    venue: The 33rd Asia-Pacific Software Engineering Conference (APSEC)
+    target: wakamatsu2026apsec
+    position: 2
+    authors: 4
+  - id: presentations:55600394
+    date: "2026-11-24"
+    kind: invited
+    abbr: SIGSE
+    title: Debugging AI-enabled and Quantum Software Systems
+    venue: 第224回ソフトウェア工学研究発表会
+  - id: published_papers:54591734
+    date: 2026-10
+    kind: conference
+    abbr: ASE
+    title: How Well Do LLMs Generate Taxonomies in the SE Domain? A Multi-Perspective Evaluation Framework
+    venue: The 41st IEEE/ACM International Conference on Automated Software Engineering (ASE)
+    target: nakashima2026ase
+    position: 2
+    authors: 5
+  - id: published_papers:54591730
+    date: 2026-10
+    kind: conference
+    abbr: ISSRE
+    title: "RepTran: Search-Based Repair of Transformer Models"
+    venue: The 37th IEEE International Symposium on Software Reliability Engineering (ISSRE)
+    target: ishimoto2026reptran
+    position: 1
+    authors: 6
+  - id: presentations:55067502
+    date: "2026-09-11"
+    kind: invited
+    abbr: SES
+    title: Repairs and Breaks Prediction for Deep Neural Networks
+    venue: トップコンファレンスセッション, ソフトウェアエンジニアリングシンポジウム2026 (SES2026)
+  - id: presentations:55067486
+    date: "2026-09-02"
+    kind: invited
+    abbr: FIT
+    title: Repairs and Breaks Prediction for Deep Neural Networks
+    venue: 招待講演, 第25回情報科学技術フォーラム (FIT2026)
+  - id: published_papers:54591728
+    date: 2026-09
+    kind: conference
+    abbr: ICSME
+    title: "On the Reproducibility of Quantum Software Defect Datasets: A Case Study of Bugs4Q"
+    venue: The 42nd IEEE International Conference on Software Maintenance and Evolution (ICSME)
+    target: ohto2026icsme
+    position: 2
+    authors: 4
+  - id: presentations:54483807
+    date: 2026-07
+    kind: talk
+    abbr: SIGSS
+    title: "Reproducibility of Bugs4Q under Framework Evolution: Toward Supporting Quantum Program Migration"
+    venue: 電子情報通信学会技術報告 (ソフトウェアサイエンス研究会), vol.126, no.125(SS), pp.115-120
+  - id: published_papers:54384729
+    date: "2026-03-17"
+    kind: conference
+    abbr: SANER
+    title: Leveraging Mutation Analysis for LLM-Based Repair of Quantum Programs
+    venue: 2026 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)
+    target: yoshida2026saner
+    position: 2
+    authors: 7
+  - id: misc:54290138
+    date: "2026-02-04"
+    kind: preprint
+    abbr: arXiv
+    title: "Why Agentic-PRs Get Rejected: A Comparative Study of Coding Agents"
+    venue: arXiv
+    target: nakashima2026agentic
+  - id: published_papers:53233541
+    date: "2025-12-02"
+    kind: conference
+    abbr: APSEC
+    title: How Far Have LLMs Come Toward Automated SATD Taxonomy Construction?
+    venue: 2025 32nd Asia-Pacific Software Engineering Conference (APSEC)
+    target: nakashima2025apsec
+    position: 2
+    authors: 5
+  - id: presentations:54291308
+    date: 2025-11
+    kind: talk
+    abbr: SIGSE
+    title: コード生成におけるLLMの内部挙動の初期分析 —LLMカバレッジを用いた実証的評価—
+    venue: 第221回ソフトウェア工学研究発表会, 2025-SE-221(11), pp.1-8
+  - id: presentations:54291319
+    date: 2025-09
+    kind: invited
+    abbr: JSSST
+    title: Repairs and Breaks Prediction for Deep Neural Networks
+    venue: トップカンファレンス・トップ論文誌特別講演, 日本ソフトウェア科学会第42回大会 (JSSST2025)
+  - id: presentations:54291303
+    date: 2025-07
+    kind: talk
+    abbr: SIGSE
+    title: 大規模言語モデルを用いたSATDの分類体系の自動生成
+    venue: 第220回ソフトウェア工学研究発表会, 2025-SE-220(15), pp.1-8
+    prizes:
+      - ja: コンピュータサイエンス領域奨励賞（受賞者 Sota Nakashima）
+        en: Computer Science Area Encouragement Award · Awarded to Sota Nakashima
+  - id: presentations:54291283
+    date: 2025-07
+    kind: invited
+    abbr: MLSE
+    title: Repairs and Breaks Prediction for Deep Neural Networks
+    venue: 第8回機械学習工学ワークショップ (MLSE夏合宿2025)
+  - id: published_papers:53233534
+    date: "2025-06-17"
+    kind: conference
+    abbr: EASE
+    title: Evaluating Mutation-based Fault Localization for Quantum Programs
+    venue: The 29th International Conference on Evaluation and Assessment in Software Engineering
+    target: ishimoto2025ease
+    position: 1
+    authors: 7
+  - id: presentations:54291392
+    date: 2025-06
+    kind: conference
+    abbr: FSE
+    journalFirst: published_papers:53232394
+  - id: published_papers:53232394
+    date: "2025-04-28"
+    kind: journal
+    abbr: TOSEM
+    title: Repairs and Breaks Prediction for Deep Neural Networks
+    venue: ACM Transactions on Software Engineering and Methodology
+    target: ishimoto2024repairsbreaks
+    position: 1
+    authors: 5
+    prizes:
+      - 2025年度 卓越研究賞 (2025-09)
+  - id: presentations:54291272
+    date: 2025-03
+    kind: talk
+    abbr: SIGSS
+    title: 量子プログラムに対するミューテーションに基づく欠陥局所化
+    venue: 電子情報通信学会技術報告 (ソフトウェアサイエンス研究会), vol.124, no.429(SS), pp.194-199
+  - id: presentations:54291267
+    date: 2025-03
+    kind: talk
+    abbr: SIGSE
+    title: ビデオゲームにおけるバグの自動検出手法の提案と初期評価
+    venue: 第219回ソフトウェア工学研究発表会, 2025-SE-219(5), pp.1-8
+  - id: published_papers:53233531
+    date: "2024-12-03"
+    kind: conference
+    abbr: APSEC
+    title: An Empirical Study on Self-Admitted Technical Debt in Quantum Software
+    venue: 2024 31st Asia-Pacific Software Engineering Conference (APSEC)
+    target: ishimoto2024qsatd
+    position: 1
+    authors: 8
+  - id: presentations:54291260
+    date: 2024-11
+    kind: talk
+    abbr: FOSE
+    title: Repairs and Breaks Prediction for Deep Neural Networks
+    venue: 第31回ソフトウェア工学の基礎ワークショップ (FOSE 2024)
+    prizes:
+      - ポスター・デモ賞 (2024-11)
+  - id: presentations:54291255
+    date: 2024-09
+    kind: talk
+    abbr: SES
+    title: LLMを用いたソフトウェア工学エージェントに対するパーソナリティの影響の初期調査
+    venue: ソフトウェアエンジニアリングシンポジウム2024論文集 (SES2024), pp.123-129
+  - id: presentations:54291252
+    date: 2024-03
+    kind: talk
+    abbr: KBSE
+    title: 量子プログラムにおけるSATDの分類と評価
+    venue: 電子情報通信学会技術報告 (知能ソフトウェア工学研究会), vol.123, no.443, pp.126-131
+  - id: presentations:54291245
+    date: 2023-11
+    kind: talk
+    abbr: FOSE
+    title: 深層学習モデルの自動修正技術の効果および副作用の見積もり
+    venue: 第30回ソフトウェア工学の基礎ワークショップ (FOSE) 2023
+  - id: published_papers:53233521
+    date: "2023-10-22"
+    kind: conference
+    abbr: QRS-C
+    title: Uncertainty-aware Metamorphic Testing for Robust Object Detection Models
+    venue: 2023 IEEE 23rd International Conference on Software Quality, Reliability, and Security Companion (QRS-C)
+    target: wang2023od
+    position: 2
+    authors: 5
+  - id: presentations:54291317
+    date: 2023-09
+    kind: invited
+    abbr: JSSST
+    title: "PAFL: Probabilistic Automaton-based Fault Localization for Recurrent Neural Networks"
+    venue: トップカンファレンス・トップ論文誌特別講演, 日本ソフトウェア科学会第40回大会 (JSSST2023)
+  - id: presentations:54291313
+    date: 2023-08
+    kind: invited
+    abbr: SES
+    title: "PAFL: Probabilistic Automaton-based Fault Localization for Recurrent Neural Networks"
+    venue: 招待講演, ソフトウェアエンジニアリングシンポジウム2023 (SES2023)
+  - id: presentations:54291222
+    date: 2023-07
+    kind: talk
+    abbr: MSR Asia
+    title: An Analysis and Prediction of Repair and Break for Neural Network Repair Techniques
+    venue: MSR Asia Summit 2023
+  - id: published_papers:53233498
+    date: 2023-05
+    kind: conference
+    abbr: CAIN
+    title: An Initial Analysis of Repair and Side-effect Prediction for Neural Networks
+    venue: 2023 IEEE/ACM 2nd International Conference on AI Engineering – Software Engineering for AI (CAIN)
+    target: ishimoto2023initial
+    position: 1
+    authors: 5
+  - id: presentations:54291384
+    date: 2023-05
+    kind: conference
+    abbr: EASE
+    journalFirst: published_papers:53232395
+  - id: published_papers:53232395
+    date: 2023-03
+    kind: journal
+    abbr: IST
+    title: "PAFL: Probabilistic Automaton-based Fault Localization for Recurrent Neural Networks"
+    venue: Information and Software Technology
+    target: ishimoto2023pafl
+    position: 1
+    authors: 4
+  - id: presentations:54291212
+    date: 2023-03
+    kind: talk
+    abbr: SIGSE
+    title: Towards Robust Object Detection Models by Metamorphic Testing
+    venue: 第213回ソフトウェア工学研究発表会, 2023-SE-213(16), pp.1-8
+    prizes:
+      - ja: 学生研究賞（受賞者 Jianhong Wang）
+        en: Student Research Award · Awarded to Jianhong Wang
+  - id: presentations:54291199
+    date: 2023-03
+    kind: talk
+    abbr: SIGSS
+    title: Dockerfileの開発を支援するインタラクティブツールの提案
+    venue: 電子情報通信学会技術報告 (ソフトウェアサイエンス研究会), vol.122, no.432(SS)
+  - id: presentations:54291195
+    date: 2022-07
+    kind: talk
+    abbr: SIGSS
+    title: 確率的オートマトンとn-gramに基づくRNNに対するバグ限局
+    venue: 電子情報通信学会技術報告 (ソフトウェアサイエンス研究会), vol.122, no.138(SS), pp.55-60
+    prizes:
+      - 2022年度 研究奨励賞 (2023-03)
+  - id: presentations:54291184
+    date: 2022-06
+    kind: talk
+    abbr: MLSE
+    title: 抽象モデル上のn-gramに着目したRNNに対するFault Localization
+    venue: 第5回機械学習工学研究会 (MLSE夏合宿2022)
+  - id: published_papers:53233487
+    date: "2022-05-16"
+    kind: conference
+    abbr: ICPC
+    title: Do visual issue reports help developers fix bugs?
+    venue: The 30th IEEE/ACM International Conference on Program Comprehension
+    target: kuramoto2022visual
+    position: 4
+    authors: 7
+  - id: presentations:54291177
+    date: 2022-03
+    kind: talk
+    abbr: SIGSS
+    title: GitHubにおけるバグ報告等の動画および画像の活用実態に関する調査
+    venue: 電子情報通信学会技術報告 (ソフトウェアサイエンス研究会), vol.121, no.416(SS), pp.78-83
+  - id: presentations:54291174
+    date: 2021-03
+    kind: talk
+    abbr: SIGSE
+    title: RNNの抽象化モデルに対するバグ限局とその評価
+    venue: 第207回ソフトウェア工学研究発表会, 2021-SE-207(2), pp1-8
+    prizes:
+      - 2021年度 コンピュータサイエンス領域奨励賞 (2021-06)
+      - 学生研究賞 (2021-03)
+project:
+  - id: research_projects:54557117
+    startDate: 2026-04
+    endDate: 2030-03
+    shortLabel:
+      ja: JSPS 基盤A · 分担
+      en: JSPS A · Co-I
+    label: "ソフトウェア工学ニューロン : LLM中間表現に潜むソフトウェア工学知識の解明と応用"
+    title:
+      ja: JSPS 科研費 基盤研究(A)
+      en: JSPS KAKENHI Scientific Research (A)
+    roleLabel:
+      ja: 研究分担者
+      en: Co-investigator
+    target: rp-54557117
+  - id: research_projects:55637777
+    startDate: 2027-04
+    endDate: 2028-03
+    shortLabel:
+      ja: 中島財団
+      en: Nakajima
+    label: LLMエージェントによる量子プログラム実行異常の自動診断
+    title: 日本人若手研究者研究助成金
+    roleLabel:
+      ja: 研究代表者
+      en: Principal investigator
+    target: rp-55637777
+  - id: research_projects:54557105
+    startDate: 2026-07
+    endDate: 2028-03
+    shortLabel:
+      ja: JSPS 研スタ
+      en: JSPS Start-up
+    label: 持続可能なソフトウェア開発支援に向けたローカルLLMの軽量化と推論高速化
+    title:
+      ja: JSPS 科研費 研究活動スタート支援
+      en: JSPS KAKENHI Research Activity Start-up
+    roleLabel:
+      ja: 研究代表者
+      en: Principal investigator
+    target: rp-54557105
+  - id: research_projects:54705670
+    startDate: 2026-08
+    shortLabel:
+      ja: 渡航旅費
+      en: Travel
+    label: 海外渡航旅費援助
+    title:
+      ja: 公益財団法人電気通信普及財団 · 関連論文 ISSRE
+      en: 公益財団法人電気通信普及財団 · Papers ISSRE
+    roleLabel:
+      ja: 研究代表者
+      en: Principal investigator
+    target: rp-54705670
+  - id: research_projects:53233559
+    startDate: 2024-04
+    endDate: 2026-03
+    shortLabel: JSPS DC2
+    label: 機械学習システムの運用時における自動的な品質保証技術の確立
+    title:
+      ja: JSPS 科研費 特別研究員奨励費
+      en: JSPS KAKENHI Grant-in-Aid for JSPS Fellows
+    roleLabel:
+      ja: 研究代表者
+      en: Principal investigator
+    target: rp-53233559
+  - id: kyushu-fellowship
+    startDate: 2023-04
+    endDate: 2024-03
+    shortLabel:
+      ja: 九大フェロー
+      en: Kyushu Fellow
+    label:
+      ja: 九州大学 先導的人材育成フェローシップ事業
+      en: Kyushu University Fellowship
+    title:
+      ja: 情報・AI分野
+      en: Information and AI
+    target: grant-kyushu-fellowship
+career:
+  - id: research_experience:53233786
+    startDate: 2026-04
+    current: true
+    shortLabel:
+      ja: 阪大 助教
+      en: Osaka · Asst. Prof.
+    label:
+      ja: 阪大 助教 · 助教
+      en: Osaka · Asst. Prof. · Assistant Professor
+    title:
+      ja: 大阪大学
+      en: The University of Osaka
+  - id: research_experience:53233757
+    startDate: 2024-04
+    endDate: 2026-03
+    shortLabel: JSPS DC2
+    label: JSPS DC2 · 特別研究員（DC2）
+    title:
+      ja: 独立行政法人日本学術振興会
+      en: Japan Society for the Promotion of Science
+  - id: education:53263545
+    startDate: 2023-04
+    endDate: 2026-03
+    shortLabel:
+      ja: 九大 博士
+      en: Kyushu · PhD
+    label:
+      ja: 九大 博士 · 九州大学
+      en: Kyushu · PhD · Kyushu University
+    title:
+      ja: 大学院システム情報科学研究府
+      en: Graduate School of Information Science and Electrical Engineering
+  - id: education:53263534
+    startDate: 2021-04
+    endDate: 2023-03
+    shortLabel:
+      ja: 九大 修士
+      en: Kyushu · MEng
+    label:
+      ja: 九大 修士 · 九州大学
+      en: Kyushu · MEng · Kyushu University
+    title:
+      ja: 大学院システム情報科学府
+      en: Graduate School of Information Science and Electrical Engineering
+  - id: education:53263524
+    clippedLabel:
+      ja: 学士
+      en: BEng
+    startDate: 2019-04
+    endDate: 2021-03
+    shortLabel:
+      ja: 九大 学士
+      en: Kyushu · BEng
+    label:
+      ja: 九大 学士 · 九州大学
+      en: Kyushu · BEng · Kyushu University
+    title:
+      ja: 工学部
+      en: School of Engineering
